@@ -12,8 +12,6 @@ Install nuget package then navigate to `App.xaml` and remove line which starts w
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:SampleWpf">
-             <Application.Resources>  
-             </Application.Resources>
 </Application>
 ```
 
