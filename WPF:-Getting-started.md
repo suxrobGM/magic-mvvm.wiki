@@ -1,5 +1,5 @@
 ## Setup
-Install nuget package [NuGet](https://www.nuget.org/packages/MagicMvvm.Wpf/)
+Install nuget package [MagicMvvm.Wpf](https://www.nuget.org/packages/MagicMvvm.Wpf/)
 
 ```
 $ dotnet add package MagicMvvm.Wpf
