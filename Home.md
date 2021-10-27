@@ -3,7 +3,7 @@ MagicMvvm is lightweight library for building rapid MVVM applications. Project i
 Currently WPF, Blazor and Xamarin.Forms platforms are supported.
 
 ## Features
-* IoC container agnostic (you can use any IoC containers similar to Unity, Autofac, DryIoc and so on).
+* IoC container agnostic (you can use any IoC containers similar to Unity, Autofac, DryIoc etc).
 * Dynamic navigation between various views.
 * Dialog navigation.
 * Passing parameters to dialogs.
