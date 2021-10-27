@@ -12,7 +12,7 @@ Currently WPF, Blazor and Xamarin.Forms platforms are supported.
 * View model closing handling.
 * Handling view models navigation lifecycle.
 * Update commands on property changed.
-* Platform specific features for WPF, Blzor, and Xamarin.Forms.
+* Platform specific features for WPF, Blazor, and Xamarin.Forms.
 
 ### Important
 The platform implementation for Blazor and Xamarin.Forms is currently under development and new features may be added gradually.
