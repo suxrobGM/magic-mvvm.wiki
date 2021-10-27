@@ -15,4 +15,4 @@ Currently WPF, Blazor and Xamarin.Forms platforms are supported.
 * Platform specific features for WPF, Blzor, and Xamarin.Forms.
 
 ### Important
-The platform implementations for Blazor and Xamarin.Forms is currently under development and new features may be added incrementally.
+The platform implementation for Blazor and Xamarin.Forms is currently under development and new features may be added incrementally.
