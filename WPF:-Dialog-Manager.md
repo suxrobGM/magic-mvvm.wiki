@@ -207,4 +207,4 @@ Use your styles in dialog view.
 ```
 
 ## Sample project
-Check out sample project where demonstrated all features of Dialog Manager.
+Check out sample project where demonstrated all features of the Dialog Manager.
