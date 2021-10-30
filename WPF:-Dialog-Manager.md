@@ -162,3 +162,46 @@ private void ShowModalDialog()
    _dialogManager.ShowDialog("DialogA", dialogParameters);
 }
 ```
+
+## Style Dialog host window
+You can control the properties of the `DialogHostWindow` by using a style via an attatched property on the Dialog UserControl.
+
+The sample code demonstrates how to make transparent background in dialog host window.
+```xaml
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="dialogHostStyle" TargetType="{x:Type Window}">
+        <Setter Property="WindowStyle" Value="None"></Setter>
+        <Setter Property="AllowsTransparency" Value="True"></Setter>
+        <Setter Property="Background">
+            <Setter.Value>
+                <SolidColorBrush Opacity="0.5" Color="Black"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
+```
+
+Use your styles in dialog view.
+```xaml
+<UserControl x:Class="AppDialogs.Views.Dialogs.DialogA"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:attached="clr-namespace:MagicMvvm.Dialogs;assembly=MagicMvvm.Wpf"
+             attached:DialogHost.WindowStyle="{StaticResource dialogHostStyle}"
+             attached:DialogHost.MatchParentSize="True"
+             mc:Ignorable="d"
+             Height="200"
+             Width="400">
+    <Grid>
+        <TextBlock HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   TextWrapping="Wrap"
+                   Text="Modal dialog A content">
+        </TextBlock>
+    </Grid>
+</UserControl>
+```
