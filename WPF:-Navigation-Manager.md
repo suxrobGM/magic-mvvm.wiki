@@ -1,7 +1,6 @@
-## Basic Region Navigation
-Navigation within a region means that a new view is to be displayed within that region. The view to be displayed is identified via a URI, which, by default, refers to the name of the view to be created. You can programmatically initiate navigation using the `RequestNavigate` method defined by the `INavigateManager` interface. Region is any type view objects such as Page, UserControl.
+## The interface of the `INavigationManager`
+All navigation operations such as registering navigation views, regions and requesting to navigate handled by interface `INavigationManager`
 
-The interface of the `INavigationManager`
 ```csharp
 public interface INavigationManager
 {
@@ -10,8 +9,48 @@ public interface INavigationManager
     void RequestNavigate(string regionName, string viewName, Action navigationCallback, INavigationParameters navigationParameters);
 }
 ```
+## Register navigable views in `INavigationManager`
+Register instance of `INavigationManageras` as a singleton in the container then register all navigable views (Pages, UserControls etc) in the `INavigationManager`.
 
-Define name of the region then register to navigation manager.
+The sample code shows how to register `INavigationManager` and all navigable pages in application entry point class (App.xaml.cs file) and used DryIoc container as a IoC container.
+
+```csharp
+public partial class App : Application
+{
+    // Static singleton instance of DryIoc container.
+    public static readonly IContainer Container = new Container();
+
+    /// <summary>
+    /// Application entry point.
+    /// </summary>
+    /// <param name="e">Args</param>
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        // Register INavigationManager service as a singleton.
+        // Note: It's important to register as a singelton otherwise you will get different instance of managers.
+        Container.Register<INavigationManager, NavigationManager>(Reuse.Singleton);
+        
+        // Resolve singleton instance of the navigation manager from container.
+        Container.Resolve<INavigationManager>()
+                .RegisterView<PageA>() // register all navigable pages in the manager.
+                .RegisterView<PageB>()
+                .RegisterView<PageC>();
+    
+        // Resolve MainWindow from container then display main window.
+        Container.Resolve<MainWindow>().Show();
+        base.OnStartup(e);
+    }
+}
+
+```
+
+### Note
+You must provide view name when you register views in `INavigationManager.Register<>`. In above example, explicitly not specified view name because by default name of view type will be used implicitly as a view object name. In case of the above example, view types PageA, PageB and PageC used as a default view name such that "PageA", "PageB" and "PageC".
+
+## Regions
+Region is view area where will be displayed navigation object. Region is any type of the view objects such as Page, UserControl. Navigation within a region means that a new view is to be displayed within that region. The view to be displayed is identified via a URI, which, by default, refers to the name of the view to be created. You can programmatically initiate navigation using the `RequestNavigate` method defined by the `INavigateManager` interface. 
+
+First define name of the region then register to navigation manager.
 
 Below sample code demonstrates how to make navigation between pages inside frame object. First of all, we define name of the frame "mainFrame" as a region name then we will register region into navigation manager.
 ```xaml
