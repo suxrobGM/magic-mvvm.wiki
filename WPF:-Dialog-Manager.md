@@ -100,3 +100,37 @@ public partial class DialogA : UserControl
     }
 }
 ```
+
+## Register dialogs in `IDialogManager`
+
+Register instance of `IDialogManager` as a singleton in the container then register all dialog views in the `IDialogManager`.
+
+The sample code shows how to register `IDialogManager` and dialog views in application entry point class (`App.xaml.cs` file) and used DryIoc container as a IoC container.
+```csharp
+public partial class App : Application
+{
+    // Static singleton instance of DryIoc container.
+    public static readonly IContainer Container = new Container();
+
+    /// <summary>
+    /// Application entry point.
+    /// </summary>
+    /// <param name="e">Args</param>
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        // Register IDialogManager service as a singleton.
+        // Note: It's important to register as a singelton otherwise you will get different instance of managers.
+        Container.Register<IDialogManager, DialogManager>(Reuse.Singleton);
+        
+        // Resolve singleton instance of the dialog manager from container.
+        Container.Resolve<IDialogManager>()
+                .RegisterDialog<DialogA>() // register all dialog views in the dialog manager.
+                .RegisterDialog<DialogB>()
+                .RegisterDialog<DialogC>();
+    
+        // Resolve MainWindow from container then display main window.
+        Container.Resolve<MainWindow>().Show();
+        base.OnStartup(e);
+    }
+}
+```
