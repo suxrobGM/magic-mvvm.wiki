@@ -166,7 +166,7 @@ private void ShowModalDialog()
 ## Style Dialog host window
 You can control the properties of the `DialogHostWindow` by using a style via an attatched property on the Dialog UserControl.
 
-The sample code demonstrates how to make transparent background in dialog host window.
+The sample code demonstrates how to make transparent background of the dialog host window.
 ```xaml
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
