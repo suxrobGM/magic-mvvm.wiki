@@ -134,3 +134,31 @@ public partial class App : Application
     }
 }
 ```
+
+### Note
+You must provide dialog name when you register dialogs in `IDialogManager.Register<>`. In above example, explicitly not specified dialog name because by default name of view type will be used implicitly as a dialog name. In case of the above example, view types `DialogA`, `DialogB` and `DialogC` used as a default dialog name such that "DialogA", "DialogB" and "DialogC".
+
+## Using Dialog Manager
+Inject `IDialogManager` to your view model constructor.
+```csharp
+public MainWindowViewModel(IDialogManager dialogManager)
+{
+    _dialogManager = dialogManager;
+}
+```
+
+Then call either `Show` or `ShowDialog` providing the name of the dialog, any parameters your dialogs requires, and then handle the result via a call back.
+
+```csharp
+private void ShowModalDialog()
+{
+    var dialogParameters = new DialogParameters
+    {
+        {"paramKey1", "paramValue1"},
+        {"paramKey2", "paramValue2"},
+        {"paramKey3", "paramValue3"},
+    }
+
+   _dialogManager.ShowDialog("DialogA", dialogParameters);
+}
+```
