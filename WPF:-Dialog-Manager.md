@@ -205,3 +205,6 @@ Use your styles in dialog view.
     </Grid>
 </UserControl>
 ```
+
+## Sample project
+Check out sample project where demonstrated all features of Dialog Manager.
