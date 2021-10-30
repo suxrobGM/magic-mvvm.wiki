@@ -45,10 +45,10 @@ public partial class App : Application
 ```
 
 ### Note
-You must provide view name when you register views in `INavigationManager.Register<>`. In above example, explicitly not specified view name because by default name of view type will be used implicitly as a view object name. In case of the above example, view types PageA, PageB and PageC used as a default view name such that "PageA", "PageB" and "PageC".
+You must provide view name when you register views in `INavigationManager.RegisterView<>`. In above example, explicitly not specified view name because by default name of view type will be used implicitly as a view object name. In case of the above example, view types PageA, PageB and PageC served as a default view name such that "PageA", "PageB" and "PageC".
 
 ## Regions
-Region is view area where will be displayed navigation object. Region is any type of the view objects such as Page, UserControl. Navigation within a region means that a new view is to be displayed within that region. The view to be displayed is identified via a URI, which, by default, refers to the name of the view to be created. You can programmatically initiate navigation using the `RequestNavigate` method defined by the `INavigateManager` interface. 
+Region is view area in which navigation object will be displayed. Region is any type of the view objects such as Page, UserControl. Navigation within a region means that a new view is to be displayed within that region. The view to be displayed is identified via a URI, which, by default, refers to the name of the view to be created. You can programmatically initiate navigation using the `RequestNavigate` method defined by the `INavigateManager` interface. 
 
 First define name of the region then register to navigation manager.
 
