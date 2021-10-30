@@ -83,8 +83,9 @@ public class DialogAViewModel : BindableBase, IDialogAware
 ```
 
 ## Wire ViewModel to Dialog View
+Bind object of the ViewModel to the property `DataContext` of the view. It is important to keep parameterless constructor because view objects will be instantiated internally using `Activator.CreateInstance(viewType)`.
 
-The sample code demonstrates how to bind ViewModel to dialog view
+The sample code demonstrates how to bind ViewModel to dialog view.
 ```csharp
 // DialogA.xaml.cs file
 public partial class DialogA : UserControl
