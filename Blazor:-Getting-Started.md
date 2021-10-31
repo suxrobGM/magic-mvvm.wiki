@@ -39,10 +39,10 @@ Sample below code shows ViewModel of the component `counter`
 ```csharp
 public class CounterViewModel : ViewModelBase
 {
-    private int _cuurentCount;
+    private int _currentCount;
     public int CurrentCount 
     { 
-        get => _cuurentCount; 
+        get => _currentCount; 
         set => SetProperty(ref _cuurentCount, value); // Notifies to UI when property has been changed
     }
 
