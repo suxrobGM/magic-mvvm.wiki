@@ -67,4 +67,4 @@ List of life cycle methods of the ViewModel:
 You can also call `StateHasChanged` in ViewModel class. Method `StateHasChanged` explicitly notifies the component that its state has changed. When applicable, this will cause the component to be re-rendered.
 
 ## Sample Project
-Check out sample blazor project where demonstrated features.
+Explore sample blazor [project](https://github.com/suxrobGM/MagicMvvm/tree/main/samples/Blazor) where demonstrated features. 
