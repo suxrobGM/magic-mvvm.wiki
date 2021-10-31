@@ -44,7 +44,7 @@ public partial class App : Application
 
 ```
 
-### Note
+>**_NOTE:_**
 You must provide view name when you register views in `INavigationManager.RegisterView<>`. In above example, explicitly not specified view name because by default name of view type will be used implicitly as a view object name. In case of the above example, view types PageA, PageB and PageC served as a default view name such that "PageA", "PageB" and "PageC".
 
 ## Regions
