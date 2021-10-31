@@ -70,7 +70,7 @@ public class PageAViewModel : BindableBase
 }
 ```
 
-You can chain-register multiple properties for observation when using the `ObservesProperty` method. Example: `ObservesProperty(() => IsEnabled).ObservesProperty(() => CanSave)`.
+>**_NOTE:_** You can chain-register multiple properties for observation when using the `ObservesProperty` method. Example: `ObservesProperty(() => IsEnabled).ObservesProperty(() => CanSave)`.
 
 ### ObservesCanExecute
 If your `CanExecute` is the result of a simple Boolean property, you can eliminate the need to declare a `CanExecute` delegate, and use the `ObservesCanExecute` method instead. `ObservesCanExecute` will not only send notifications to the UI when the registered property value changes but it will also use that same property as the actual `CanExecute` delegate.
@@ -95,3 +95,6 @@ public class PageAViewModel : BindableBase
     private void Submit(string parameter) {}
 }
 ```
+
+> **_WARNING:_**
+Do not attempt to chain-register `ObservesCanExecute` methods. Only one property can be observed for the `CanExcute` delegate.
