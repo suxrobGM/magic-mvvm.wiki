@@ -190,4 +190,4 @@ public class PageAViewModel : BindableBase, INavigationAware
 ```
 
 ## Sample project
-Check out sample project where demonstrated all features of the Navigation Manager.
+Check out sample [project](https://github.com/suxrobGM/MagicMvvm/tree/main/samples/Wpf/03-Navigation) where demonstrated all features of the Navigation Manager.
