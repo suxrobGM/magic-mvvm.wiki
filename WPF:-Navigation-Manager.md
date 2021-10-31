@@ -1,4 +1,4 @@
-## The interface of the `INavigationManager`
+## The interface INavigationManager
 All navigation operations such as registering navigation views, regions and requesting to navigate handled by interface `INavigationManager`
 
 ```csharp
@@ -9,7 +9,7 @@ public interface INavigationManager
     void RequestNavigate(string regionName, string viewName, Action navigationCallback, INavigationParameters navigationParameters);
 }
 ```
-## Register navigable views in `INavigationManager`
+## Register navigable views in INavigationManager
 Register instance of `INavigationManageras` as a singleton in the container then register all navigable views (Pages, UserControls etc) in the `INavigationManager`.
 
 The sample code shows how to register `INavigationManager` and all navigable pages in application entry point class (App.xaml.cs file) and used DryIoc container as a IoC container.
