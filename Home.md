@@ -14,5 +14,5 @@ Currently WPF, Blazor and Xamarin.Forms platforms are supported.
 * Update commands on property changed.
 * Platform specific features for WPF, Blazor, and Xamarin.Forms.
 
-### Important
+>**_NOTE:_**
 The platform implementation for Blazor and Xamarin.Forms is currently under development and new features may be added gradually.
