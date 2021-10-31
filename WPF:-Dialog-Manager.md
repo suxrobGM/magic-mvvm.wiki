@@ -135,7 +135,7 @@ public partial class App : Application
 }
 ```
 
-### Note
+>**_NOTE:_**
 You must provide dialog name when you register dialogs in `IDialogManager.Register<>`. In above example, explicitly not specified dialog name because by default name of view type will be used implicitly as a dialog name. In case of the above example, view types `DialogA`, `DialogB` and `DialogC` used as a default dialog name such that "DialogA", "DialogB" and "DialogC".
 
 ## Using Dialog Manager
