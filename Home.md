@@ -16,3 +16,10 @@ Currently WPF, Blazor and Xamarin.Forms platforms are supported.
 
 >**_NOTE:_**
 The platform implementation for Blazor and Xamarin.Forms is currently under development and new features may be added gradually.
+
+## Topics
+- [Getting started in WPF](https://github.com/suxrobGM/MagicMvvm/wiki/WPF:-Getting-Started)
+- [Commands](https://github.com/suxrobGM/MagicMvvm/wiki/Commands)
+- [Navigation in WPF](https://github.com/suxrobGM/MagicMvvm/wiki/WPF:-Navigation-Manager)
+- [Dialogs in WPF](https://github.com/suxrobGM/MagicMvvm/wiki/WPF:-Dialog-Manager)
+- [Getting started in Blazor](https://github.com/suxrobGM/MagicMvvm/wiki/Blazor:-Getting-Started)
