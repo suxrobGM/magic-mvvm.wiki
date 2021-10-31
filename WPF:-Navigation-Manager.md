@@ -188,3 +188,6 @@ public class PageAViewModel : BindableBase, INavigationAware
     }
 }
 ```
+
+## Sample project
+Check out sample project where demonstrated all features of the Navigation Manager.
