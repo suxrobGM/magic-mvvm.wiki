@@ -207,4 +207,4 @@ Use your styles in dialog view.
 ```
 
 ## Sample project
-Check out sample project where demonstrated all features of the Dialog Manager.
+Check out sample [project](https://github.com/suxrobGM/MagicMvvm/tree/main/samples/Wpf/04-Dialogs) where demonstrated all features of the Dialog Manager.
