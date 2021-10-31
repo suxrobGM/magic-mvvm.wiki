@@ -156,8 +156,8 @@ private void ShowModalDialog()
     {
         {"paramKey1", "paramValue1"},
         {"paramKey2", "paramValue2"},
-        {"paramKey3", "paramValue3"},
-    }
+        {"paramKey3", "paramValue3"}
+    };
 
    _dialogManager.ShowDialog("DialogA", dialogParameters);
 }
