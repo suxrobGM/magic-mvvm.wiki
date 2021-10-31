@@ -35,7 +35,7 @@ Sample `counter` component.
 ## ViewModel
 ViewModel class must inherit from `ViewModelBase`. View components can access to its view model properties by `DataContext` property.
 
-Sample below code shows ViewModel of component `counter`
+Sample below code shows ViewModel of the component `counter`
 ```csharp
 public class CounterViewModel : ViewModelBase
 {
