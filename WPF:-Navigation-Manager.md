@@ -73,7 +73,7 @@ Below sample code demonstrates how to make navigation between pages inside frame
 </Window>
 ```
 
-Register region into `INavigationManager`
+Register region into `INavigationManager` then call `INavigationManager.RequestNavigate` method to navigate between views.
 ```csharp
 public partial class MainWindow : Window
 {
@@ -93,6 +93,96 @@ public partial class MainWindow : Window
 
         // Navigate to page "PageA" inside region "MainRegion" (frame object)
         navigationManager.RequestNavigate("MainRegion", "PageA");
+    }
+}
+```
+
+## Pass parameters between view models
+You can pass parameters to `INavigationManager.RequestNavigate` then parameters can be handled in view model where implemented interface `INavigationAware`
+
+The actual interface `INavigationAware` defined as shown below.
+```csharp
+/// <summary>
+/// Provides a way for objects involved in navigation to be notified of navigation activities.
+/// </summary>
+public interface INavigationAware
+{
+    /// <summary>
+    /// Called when the implementer has been navigated to.
+    /// </summary>
+    /// <param name="navigationContext">The navigation context.</param>
+    void OnNavigatedTo(NavigationContext navigationContext);
+
+    /// <summary>
+    /// Called when the implementer is being navigated away from.
+    /// </summary>
+    /// <param name="navigationContext">The navigation context.</param>
+    void OnNavigatedFrom(NavigationContext navigationContext);
+}
+```
+
+The sample code shows how to navigation parameters between view models.
+```csharp
+// File MainWindowViewModel.cs
+public class MainWindowViewModel: BindableBase
+{
+    private readonly INavigationManager _navigationManager;
+
+    public MainWindowViewModel(INavigationManager navigationManager)
+    {
+        _naviagtionManager = navigationManager; // inject navigation manager
+    }
+
+    public void NavigateToPage()
+    {
+         var navigationParameters = new DialogParameters
+         {
+            {"paramKey1", "paramValue1"},
+            {"paramKey2", "paramValue2"},
+            {"paramKey3", "paramValue3"},
+        }
+
+        // Navigate to "PageA" in region which called "MainRegion" with navigation paramaters.
+        _naviagtionManager.RequestNavigate("MainRegion", "PageA", navigationParameters);
+    }
+}
+
+// File PageAViewModel.cs
+public class PageAViewModel : BindableBase, INavigationAware
+{
+    // Bindable property
+    private string _pageContent;
+    public string PageContent
+    {
+        get => _pageContent;
+        set => SetProperty(ref _pageContent, value);
+    }
+
+    // Called when navigated to the current page
+    public void OnNavigatedTo(NavigationContext navigationContext)
+    {
+        PageContent += "\nPage parameters:";
+
+        // Tries to get navigation parameter where sent as key "paramKey1"
+        if (navigationContext.Parameters.TryGetValue("paramKey1", out string paramValue1))
+        {
+            PageContent += $"\n{paramValue1}";
+        }
+
+        if (navigationContext.Parameters.TryGetValue("paramKey2", out string paramValue2))
+        {
+            PageContent += $"\n{paramValue2}";
+        }
+
+        if (navigationContext.Parameters.TryGetValue("paramKey3", out string paramValue3))
+        {
+            PageContent += $"\n{paramValue3}";
+        }
+    }
+
+    // Called when navigated away from this page
+    public void OnNavigatedFrom(NavigationContext navigationContext)
+    {
     }
 }
 ```
