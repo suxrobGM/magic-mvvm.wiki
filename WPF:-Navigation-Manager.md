@@ -146,7 +146,9 @@ public class MainWindowViewModel: BindableBase
         _naviagtionManager.RequestNavigate("MainRegion", "PageA", navigationParameters);
     }
 }
+```
 
+```csharp
 // File PageAViewModel.cs
 public class PageAViewModel : BindableBase, INavigationAware
 {
